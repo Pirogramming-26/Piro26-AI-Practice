@@ -1,0 +1,100 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #171717;
+  background: #fff;
+  font-family: Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+header,
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 위쪽 메뉴 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  font-size: 15px;
+}
+
+header a { text-decoration: none; }
+header form { display: inline; }
+.logo { font-size: 18px; font-weight: 800; }
+.menu { display: flex; align-items: center; gap: 12px; }
+
+/* 제목 */
+.intro { margin: 40px 0 28px; }
+.intro h1 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.intro p { margin: 8px 0 0; color: #6b6b6b; }
+
+/* 카드 */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  padding-bottom: 64px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  padding: 20px;
+  border-radius: 6px;
+  background: #e9e9e7;
+}
+
+.card.food { background: #ff8f70; }
+.card.animal { background: #ffcf4a; }
+.card.music { background: #a9b8ff; }
+.card.game { background: #86dba9; }
+.card.hobby { background: #25283d; color: #fff; }
+
+.card-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.emoji { margin: auto 0; font-size: 60px; line-height: 1.3; }
+.card h2 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.card p { margin: 4px 0 0; font-size: 15px; }
+
+/* 버튼과 입력칸 */
+button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #171717;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #444; }
+button:disabled { opacity: 0.5; cursor: default; }
+.card.hobby button { background: #fff; color: #171717; }
+
+input {
+  padding: 7px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+:focus-visible { outline: 3px solid #4d6bff; outline-offset: 2px; }
+
+/* 로그인 */
+.login { max-width: 320px; margin: 80px auto; }
+.login h1 { margin: 0 0 20px; font-size: 28px; font-weight: 800; }
+.login label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+.login input { width: 100%; }
+.login button { width: 100%; padding: 11px; }

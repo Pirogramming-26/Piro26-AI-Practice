@@ -2,8 +2,8 @@ from django.urls import path
 
 from . import views
 
-app_name = 'posts'
+app_name = 'cards'
 
 urlpatterns = [
-    path('', views.post_list, name='list'),
+    path('', views.card_list, name='list'),
 ]

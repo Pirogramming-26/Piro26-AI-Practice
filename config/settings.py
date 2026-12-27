@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "posts",
+    "cards",
 ]
 
 MIDDLEWARE = [
@@ -128,5 +128,5 @@ MAILERS = {
 }
 
 LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'posts:list'
-LOGOUT_REDIRECT_URL = 'posts:list'
+LOGIN_REDIRECT_URL = 'cards:list'
+LOGOUT_REDIRECT_URL = 'cards:list'
