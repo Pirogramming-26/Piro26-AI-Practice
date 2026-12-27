@@ -5,8 +5,8 @@ from django.views.generic import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('login/', auth_views.LoginView.as_view(template_name='posts/login.html'), name='login'),
+    path('login/', auth_views.LoginView.as_view(template_name='cards/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
-    path('posts/', include('posts.urls')),
-    path('', RedirectView.as_view(pattern_name='posts:list')),
+    path('cards/', include('cards.urls')),
+    path('', RedirectView.as_view(pattern_name='cards:list')),
 ]

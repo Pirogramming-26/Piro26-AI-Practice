@@ -1,8 +1,8 @@
-{% extends 'posts/base.html' %}
+{% extends 'cards/base.html' %}
 
 {% block content %}
-  <h2>로그인</h2>
-  <form method="post">
+  <form class="login" method="post">
+    <h1>로그인</h1>
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">로그인</button>

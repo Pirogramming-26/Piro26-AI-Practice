@@ -1,0 +1,55 @@
+{% extends 'cards/base.html' %}
+
+{% block content %}
+  <div class="intro">
+    <h1>요즘 뭐 좋아하세요?</h1>
+    <p>좋아하는 것을 카드 한 장으로 소개합니다.</p>
+  </div>
+
+  {% csrf_token %}
+  <div class="cards">
+    {% for card in cards %}
+      <div class="card {{ card.category }}">
+        <div class="card-top">
+          <span>{{ card.get_category_display }}</span>
+          <span>
+            {{ card.owner.username }}
+            {% if user == card.owner %}<a href="{% url 'cards:delete' card.id %}">삭제</a>{% endif %}
+          </span>
+        </div>
+        <div class="emoji">{{ card.emoji }}</div>
+        <h2>{{ card.title }}</h2>
+        <p>{{ card.intro }}</p>
+        <div class="like">
+          <span>나도 좋아해 <b class="average">{{ card.average|default:0|floatformat:1 }}</b> (<span class="count">{{ card.like_count }}</span>명)</span>
+          {% if user.is_authenticated %}
+            <span>
+              <input type="number" class="score" min="1" max="5" value="5">
+              <button type="button" class="like-btn" data-url="{% url 'cards:like' card.id %}">보내기</button>
+            </span>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p>카드가 없습니다. python manage.py seed 를 실행해주세요.</p>
+    {% endfor %}
+  </div>
+
+  <script>
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    document.querySelectorAll('.like-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const card = button.closest('.card');
+        const response = await fetch(button.dataset.url, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrfToken },
+          body: new URLSearchParams({ score: card.querySelector('.score').value }),
+        });
+        const data = await response.json();
+        card.querySelector('.average').textContent = data.average.toFixed(1);
+        card.querySelector('.count').textContent = data.count;
+      });
+    });
+  </script>
+{% endblock %}
