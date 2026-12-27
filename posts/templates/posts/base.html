@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미니 피로그램</title>
+  <style>
+    body { max-width: 480px; margin: 0 auto; padding: 20px; font-family: sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    header form { display: inline; }
+    .post { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .post .author { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'posts:list' %}">📸 미니 피로그램</a>
+    <div>
+      {% if user.is_authenticated %}
+        {{ user.username }}님
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">로그아웃</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">로그인</a>
+      {% endif %}
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>
