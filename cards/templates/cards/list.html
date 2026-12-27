@@ -6,6 +6,13 @@
     <p>좋아하는 것을 카드 한 장으로 소개합니다.</p>
   </div>
 
+  <div class="random-controls">
+    <button type="button" id="random-pick-btn"{% if not cards %} disabled{% endif %}>랜덤 뽑기</button>
+    <button type="button" id="random-close-btn" class="btn-secondary" hidden>닫기</button>
+  </div>
+
+  <div id="picked-card" class="picked-card-area" aria-live="polite" hidden></div>
+
   <div class="cards">
     {% for card in cards %}
       <div class="card {{ card.category }}">
@@ -21,4 +28,47 @@
       <p>카드가 없습니다. python manage.py seed 를 실행해주세요.</p>
     {% endfor %}
   </div>
+
+  <script>
+    (function () {
+      const pickBtn = document.getElementById('random-pick-btn');
+      const closeBtn = document.getElementById('random-close-btn');
+      const pickedArea = document.getElementById('picked-card');
+      const cardEls = Array.from(document.querySelectorAll('.cards .card'));
+      let lastIndex = -1;
+
+      if (cardEls.length === 0) {
+        pickBtn.disabled = true;
+        return;
+      }
+
+      pickBtn.addEventListener('click', function () {
+        let nextIndex;
+        if (cardEls.length === 1) {
+          nextIndex = 0;
+        } else if (lastIndex === -1) {
+          nextIndex = Math.floor(Math.random() * cardEls.length);
+        } else {
+          nextIndex = Math.floor(Math.random() * (cardEls.length - 1));
+          if (nextIndex >= lastIndex) {
+            nextIndex += 1;
+          }
+        }
+
+        lastIndex = nextIndex;
+        const clone = cardEls[nextIndex].cloneNode(true);
+        clone.classList.add('card-picked');
+
+        pickedArea.replaceChildren(clone);
+        pickedArea.hidden = false;
+        closeBtn.hidden = false;
+      });
+
+      closeBtn.addEventListener('click', function () {
+        pickedArea.replaceChildren();
+        pickedArea.hidden = true;
+        closeBtn.hidden = true;
+      });
+    })();
+  </script>
 {% endblock %}

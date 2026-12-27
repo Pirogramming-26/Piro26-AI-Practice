@@ -42,7 +42,7 @@ python manage.py createsuperuser
 
 | 브랜치 | 내용 |
 | --- | --- |
-| `main` | 실습: 랜덤 카드 뽑기, 나도 좋아해 지수 추가하기 |
+| `main` | 실습: 랜덤 카드 뽑기, 나도 좋아해 수치 추가하기 |
 | `practice-bugs` | AI가 짠 코드에서 버그 3개 찾기 |
 
 ### practice-bugs 브랜치로 옮기기

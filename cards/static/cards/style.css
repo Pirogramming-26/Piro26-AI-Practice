@@ -38,6 +38,67 @@ header form { display: inline; }
 .intro h1 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
 .intro p { margin: 8px 0 0; color: #6b6b6b; }
 
+/* 랜덤 뽑기 */
+.random-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.random-controls .btn-secondary {
+  background: #e9e9e7;
+  color: #171717;
+}
+
+.random-controls .btn-secondary:hover {
+  background: #d8d8d4;
+}
+
+.picked-card-area {
+  margin-bottom: 24px;
+}
+
+.picked-card-area[hidden],
+.random-controls [hidden] {
+  display: none;
+}
+
+.card.card-picked {
+  min-height: 360px;
+  padding: 36px 40px;
+  border-radius: 10px;
+  animation: card-pop 0.2s ease-out;
+}
+
+.card.card-picked .card-top {
+  font-size: 16px;
+}
+
+.card.card-picked .emoji {
+  font-size: 96px;
+}
+
+.card.card-picked h2 {
+  font-size: 34px;
+}
+
+.card.card-picked p {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* 카드 */
 .cards {
   display: grid;
