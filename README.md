@@ -38,21 +38,3 @@ python manage.py createsuperuser
 
 만든 계정으로 http://127.0.0.1:8000/admin 에 들어가서 Card를 추가하면 됩니다.
 
-## 브랜치
-
-| 브랜치 | 내용 |
-| --- | --- |
-| `main` | 실습: 랜덤 카드 뽑기, 나도 좋아해 수치 추가하기 |
-| `practice-bugs` | AI가 짠 코드에서 버그 3개 찾기 |
-
-### practice-bugs 브랜치로 옮기기
-
-main에서 하던 작업을 먼저 커밋한 다음 아래를 실행해주세요. DB를 새로 만들지 않으면 에러가 날 수 있습니다.
-
-```bash
-git switch practice-bugs
-rm db.sqlite3
-python manage.py migrate
-python manage.py seed
-python manage.py runserver
-```
